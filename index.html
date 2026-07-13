@@ -4,6 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Meu Canal no Instagram</title>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '434224692464595');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=434224692464595&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
   :root {
     --bg-start: #feda75;
@@ -112,7 +129,7 @@
     <p class="description">
       Entre no meu canal do Instagram para acompanhar novidades, bastidores e conteúdos exclusivos direto no seu feed de mensagens.
     </p>
-    <a class="cta" href="https://www.instagram.com/channel/AbYd61xwQmyakAR3/" target="_blank" rel="noopener noreferrer">
+    <a class="cta" href="https://www.instagram.com/channel/AbYd61xwQmyakAR3/" target="_blank" rel="noopener noreferrer" onclick="if(window.fbq){fbq('track','Lead');}">
       Entrar no Canal →
     </a>
     <footer>Toque no botão para abrir no app do Instagram</footer>
