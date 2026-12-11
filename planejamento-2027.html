@@ -54,6 +54,11 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .dg u{text-decoration:none;line-height:22px;border-radius:4px;position:relative}
 .dg .we{color:var(--mute)}
 .dg .bo{background:var(--tint)}
+.dg .rt{background:var(--sea);color:var(--ink)}
+.dg .rt.pkr{background:#5d7a86;color:#fff;font-weight:600}
+.ev .k-rt .d{color:#5d7a86}
+.pr select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding:8px;min-height:44px}
+.mh span.dn{color:#5d7a86;font-weight:600}
 .dg .pk{background:var(--mag);color:#fff;font-weight:600}
 .dg .rg{box-shadow:inset 0 0 0 2px var(--brown)}
 .dg .mt::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink)}
@@ -97,12 +102,12 @@ td{font-variant-numeric:tabular-nums}
 tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
 td.hi{color:var(--mag);font-weight:600}
 .per{display:grid;gap:0;margin-top:16px}
-.pr{display:grid;grid-template-columns:44px minmax(140px,1.3fr) minmax(130px,1fr) minmax(130px,1fr) minmax(120px,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:44px minmax(140px,1.3fr) minmax(130px,1fr) minmax(130px,1fr) minmax(130px,1fr) minmax(120px,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .pr input[type=checkbox]{width:24px;height:24px;accent-color:var(--mag);margin:10px}
 .pr .from{font-size:14px;color:var(--mute)}
 .pr .from b{color:var(--mag);white-space:nowrap}
 .pr.off{opacity:.55}
-@media(max-width:700px){.pr{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}.pr .nm{grid-column:2/4}.pr .a{grid-column:2}.pr .b{grid-column:3}.pr .from{grid-column:2/4}}
+@media(max-width:700px){.pr{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}.pr .nm{grid-column:2/4}.pr .a{grid-column:2}.pr .b{grid-column:3}.pr .tp{grid-column:2/4}.pr .from{grid-column:2/4}}
 .chk{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .chk li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .chk b{display:block;font-size:22px;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -130,7 +135,7 @@ td.hi{color:var(--mag);font-weight:600}
   .year{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .mo{break-inside:avoid;padding:6px}
   .dg{font-size:10px}.dg u{line-height:16px}
-  .dg .pk,.dg .bo,.sea,.box,.btn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .dg .pk,.dg .bo,.dg .rt,.sea,.box,.btn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   section{break-inside:auto}
   #investimento,#reuniao,#agenda-ano{break-before:page}
   .ev li,.chk li,tr{break-inside:avoid}
@@ -143,7 +148,7 @@ td.hi{color:var(--mag);font-weight:600}
 <body>
 <header class="band"><div class="wrap">
 <h1>Calendário de marketing 2027: processos e execução</h1>
-<p class="lead">Montado a partir da pauta “Planejamento de Marketing 2027”: investimento-base igual todo mês, reforço de 20% começando 15 dias antes de cada período sazonal, verba dividida entre alcance orgânico e link do WhatsApp, e lançamento mensal de captações, vendas e faturamento no sistema para comparar com 2028.</p>
+<p class="lead">Montado a partir da pauta “Planejamento de Marketing 2027”: investimento-base igual todo mês, reforço de 20% começando 15 dias antes de cada data forte, retração de 20% nos meses mais fracos, verba dividida entre alcance orgânico e link do WhatsApp, e lançamento mensal de captações, vendas e faturamento no sistema para comparar com 2028.</p>
 <div class="hero-btns">
   <button class="btn pri" data-acao="pdf">⬇ Baixar planejamento (PDF)</button>
   <button class="btn" data-acao="csv">⬇ Baixar planilha (Excel)</button>
@@ -158,7 +163,7 @@ td.hi{color:var(--mag);font-weight:600}
 </div></section>
 
 <section class="band" id="calendario"><div class="wrap">
-<h2>O ano de 2027 com os trechos de reforço</h2>
+<h2>O ano de 2027 com os trechos de reforço e retração</h2>
 <p class="lead no-print">Clique em um mês para ver a agenda dele. Altere o valor-base e a divisão entre canais ao lado: o calendário, a agenda e a tabela recalculam.</p>
 <div class="cal">
 <div class="year" id="year"></div>
@@ -175,12 +180,14 @@ td.hi{color:var(--mag);font-weight:600}
 <div style="font-size:14px;color:var(--mute)">Investimento previsto em 2027</div>
 <div class="big" id="tot"></div>
 <div class="kv" style="margin-top:8px"><span>Só valor-base</span><b id="tBase"></b></div>
-<div class="kv"><span>Reforços sazonais</span><b id="tBoost" style="color:var(--mag)"></b></div>
+<div class="kv"><span>Reforços − retrações</span><b id="tBoost" style="color:var(--mag)"></b></div>
 <div class="kv"><span>Dias com reforço</span><b id="tDays"></b></div>
+<div class="kv"><span>Dias com retração</span><b id="tRet"></b></div>
 </div>
 <div class="box leg">
 <span><i class="sw" style="background:var(--tint)"></i>Reforço de 20% ativo</span>
-<span><i class="sw" style="background:var(--mag)"></i>Período sazonal</span>
+<span><i class="sw" style="background:var(--mag)"></i>Período sazonal (reforço)</span>
+<span><i class="sw" style="background:var(--sea);box-shadow:inset 0 0 0 1px var(--line)"></i>Retração de 20% ativa</span>
 <span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--brown)"></i>Prazo de lançamento no sistema</span>
 <span><i class="sw" style="background:radial-gradient(circle at 50% 80%,var(--ink) 2px,transparent 3px)"></i>Reunião mensal de resultados</span>
 </div>
@@ -216,13 +223,13 @@ td.hi{color:var(--mag);font-weight:600}
 
 <section class="band sea" id="investimento"><div class="wrap">
 <h2>Investimento mês a mês</h2>
-<p class="lead" style="color:var(--ink)">Valor do mês = valor-base + 20% proporcional aos dias de reforço daquele mês. Assim o reforço que começa no fim de um mês aparece no mês certo.</p>
-<div class="scroll"><table><thead><tr><th>Mês</th><th>Dias de reforço</th><th>Investimento</th><th>Orgânico</th><th>WhatsApp</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="lead" style="color:var(--ink)">Valor do mês = valor-base + 20% proporcional aos dias de reforço − 20% proporcional aos dias de retração daquele mês. Assim o reforço que começa no fim de um mês aparece no mês certo.</p>
+<div class="scroll"><table><thead><tr><th>Mês</th><th>Dias de reforço</th><th>Dias de retração</th><th>Investimento</th><th>Orgânico</th><th>WhatsApp</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
 <section class="band" id="sazonais"><div class="wrap">
 <h2>Períodos sazonais propostos</h2>
-<p class="lead">Datas comerciais comuns de 2027, para a reunião escolher. Marque as que valem para o negócio e ajuste início e fim; o reforço começa sozinho 15 dias antes do início.</p>
+<p class="lead">As datas do ano para o negócio. Marque as que valem, ajuste início e fim e escolha o tipo: <b>reforço</b> (+20%, começa sozinho 15 dias antes do início) ou <b>retração</b> (−20%, só durante o período).</p>
 <div class="per" id="per"></div>
 <p class="note"><button id="reset" class="btn" style="font-size:14px">Voltar às datas e valores sugeridos</button></p>
 </div></section>
@@ -267,20 +274,20 @@ td.hi{color:var(--mag);font-weight:600}
 const WHATSAPP = "";          // número que recebe o planejamento, ex: "5579999999999" (vazio = a pessoa escolhe o contato)
 const Y = 2027;
 const DEF = {base:5000, split:40, per:[
-  {n:"Dia do Consumidor", a:"2027-03-08", b:"2027-03-15", on:false},
-  {n:"Dia das Mães",      a:"2027-04-26", b:"2027-05-09", on:true},
-  {n:"Dia dos Namorados", a:"2027-06-01", b:"2027-06-12", on:false},
-  {n:"Dia dos Pais",      a:"2027-07-26", b:"2027-08-08", on:true},
-  {n:"Dia das Crianças",  a:"2027-10-01", b:"2027-10-12", on:false},
-  {n:"Black Friday",      a:"2027-11-19", b:"2027-11-29", on:true},
-  {n:"Natal",             a:"2027-12-01", b:"2027-12-24", on:true}]};
+  // t:"up" = reforço de 20% (começa 15 dias antes)  |  t:"down" = retração de 20% (só no período)
+  {n:"Volta às aulas",        a:"2027-01-01", b:"2027-01-30", on:true, t:"up"},
+  {n:"Aniversário local",     a:"2027-03-01", b:"2027-03-31", on:true, t:"up"},
+  {n:"Aniversário franquia",  a:"2027-07-01", b:"2027-07-31", on:true, t:"up"},
+  {n:"Mês do cliente",        a:"2027-09-01", b:"2027-09-30", on:true, t:"down"},
+  {n:"Black Friday",          a:"2027-11-01", b:"2027-11-30", on:true, t:"up"},
+  {n:"Retração de dezembro",  a:"2027-12-01", b:"2027-12-31", on:true, t:"down"}]};
 /* ===================================================================== */
 
 const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const ms=m=>MES[(m+12)%12].slice(0,3).toLowerCase();
 let S=JSON.parse(JSON.stringify(DEF));
-try{const v=JSON.parse(localStorage.getItem("mkt2027")||"null");if(v&&v.per)S=v}catch(e){}
-const save=()=>{try{localStorage.setItem("mkt2027",JSON.stringify(S))}catch(e){}};
+try{const v=JSON.parse(localStorage.getItem("mkt2027v2")||"null");if(v&&v.per)S=v}catch(e){}
+const save=()=>{try{localStorage.setItem("mkt2027v2",JSON.stringify(S))}catch(e){}};
 const P=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const key=d=>d.getFullYear()*10000+d.getMonth()*100+d.getDate();
@@ -292,14 +299,15 @@ const wk=d=>d.getDay()%6!==0;
 const biz=(m,n)=>{let c=0;for(let d=1;d<=dim(m);d++){const x=new Date(Y,m,d);if(wk(x)&&++c===n)return x}};
 const lastBiz=m=>{for(let d=dim(m);d>0;d--){const x=new Date(Y,m,d);if(wk(x))return x}};
 const wkday=d=>{while(!wk(d))d=add(d,1);return d};
-const act=()=>S.per.filter(p=>p.on&&p.a&&p.b).map(p=>({n:p.n,a:P(p.a),b:P(p.b),s:add(P(p.a),-15)}));
-const isB=(d,A)=>A.some(p=>d>=p.s&&d<=p.b),isP=(d,A)=>A.some(p=>d>=p.a&&d<=p.b);
-const calc=()=>{const A=act();return MES.map((_,m)=>{let bd=0;for(let d=1;d<=dim(m);d++)if(isB(new Date(Y,m,d),A))bd++;const v=S.base*(1+.2*bd/dim(m));return{bd,v,o:v*S.split/100,w:v*(100-S.split)/100}})};
+const dn=p=>p.t==="down";
+const act=()=>S.per.filter(p=>p.on&&p.a&&p.b).map(p=>({n:p.n,a:P(p.a),b:P(p.b),s:dn(p)?P(p.a):add(P(p.a),-15),dn:dn(p)}));
+const isB=(d,A)=>A.some(p=>!p.dn&&d>=p.s&&d<=p.b),isP=(d,A)=>A.some(p=>!p.dn&&d>=p.a&&d<=p.b),isR=(d,A)=>A.some(p=>p.dn&&d>=p.a&&d<=p.b);
+const calc=()=>{const A=act();return MES.map((_,m)=>{let bd=0,rd=0;for(let d=1;d<=dim(m);d++){const x=new Date(Y,m,d);if(isB(x,A))bd++;if(isR(x,A))rd++}const v=S.base*(1+.2*(bd-rd)/dim(m));return{bd,rd,v,o:v*S.split/100,w:v*(100-S.split)/100}})};
 let sel=new Date().getFullYear()===Y?new Date().getMonth():0;
 
 const STEPS=[
 {t:"Definir as regras do ano",q:"Dez/2026",r:"Diretoria e marketing",i:["Aprovar o valor-base mensal","Escolher os períodos sazonais","Fixar a divisão orgânico × WhatsApp","Padronizar os campos e o prazo de lançamento no sistema"]},
-{t:"Planejar o mês",q:"Dia 20 do mês anterior",r:"Marketing",i:["Pauta de conteúdo do orgânico","Campanhas com link do WhatsApp","Verba: base, ou base + 20% se houver reforço","Briefing de criativos 30 dias antes de cada reforço"]},
+{t:"Planejar o mês",q:"Dia 20 do mês anterior",r:"Marketing",i:["Pauta de conteúdo do orgânico","Campanhas com link do WhatsApp","Verba: base, base + 20% (reforço) ou base − 20% (retração)","Briefing de criativos 30 dias antes de cada reforço"]},
 {t:"Executar e distribuir",q:"Contínuo, checagem às segundas",r:"Marketing e tráfego",i:["Publicar e impulsionar o orgânico","Rodar as campanhas para o WhatsApp na proporção aprovada","Anotar toda mudança no registro: data, o quê e por quê"]},
 {t:"Atender e captar",q:"Diário",r:"Consultores",i:["Responder os leads que chegam pelo WhatsApp","Marcar a origem como tráfego","Transformar o contato em captação"]},
 {t:"Lançar no sistema",q:"Até o 5º dia útil",r:"Consultores",i:["Captações originadas pelo tráfego","Vendas ligadas a essas captações","Faturamento associado a cada venda"]},
@@ -313,6 +321,7 @@ E.push({d:biz(m,7),k:"",t:"Reunião mensal de resultados",s:`Leitura de ${prev}:
 E.push({d:wkday(new Date(Y,m,20)),k:"",t:"Planejar o mês seguinte",s:`Pauta do orgânico, campanhas e verba de ${next}.`});
 E.push({d:lastBiz(m),k:"",t:"Conferir gasto real × previsto",s:"Registrar qualquer mudança de verba ou de divisão, com o motivo."});
 A.forEach(p=>{const br=add(p.s,-30),end=add(p.b,1);
+if(p.dn){[[p.a,"rt",`Início da retração de 20%: ${p.n}`,`Verba reduzida de ${fd(p.a)} a ${fd(p.b)}. Priorizar o que mais converte e segurar testes.`],[end,"",`Voltar ao valor-base`,`Fim da retração de ${p.n}.`]].forEach(([d,k,t,s])=>{if(d.getFullYear()===Y&&d.getMonth()===m)E.push({d,k,t,s})});return}
 [[br,"",`Briefing de criativos: ${p.n}`,`Preparar peças e textos; o reforço começa em ${fd(p.s)}.`],
 [p.s,"bo",`Início do reforço de 20%: ${p.n}`,`15 dias antes do período (${fd(p.a)} a ${fd(p.b)}).`],
 [p.a,"pk",`Começa o período: ${p.n}`,"Acompanhar leads diariamente no WhatsApp."],
@@ -324,22 +333,22 @@ const evHTML=m=>events(m).map(e=>`<li class="k-${e.k}"><div class="d">${e.d.getD
 const draw=()=>{const A=act(),C=calc();
 const regs=new Set(MES.map((_,m)=>key(biz(m,5)))),meets=new Set(MES.map((_,m)=>key(biz(m,7))));
 document.getElementById("year").innerHTML=MES.map((n,m)=>{const f=new Date(Y,m,1).getDay();let g="DSTQQSS".split("").map(x=>`<i>${x}</i>`).join("")+"<u></u>".repeat(f);
-for(let d=1;d<=dim(m);d++){const x=new Date(Y,m,d),c=[];if(!wk(x))c.push("we");if(isP(x,A))c.push("pk");else if(isB(x,A))c.push("bo");if(regs.has(key(x)))c.push("rg");if(meets.has(key(x)))c.push("mt");g+=`<u class="${c.join(" ")}">${d}</u>`}
-return`<button class="mo" data-m="${m}" aria-pressed="${m===sel}"><div class="mh"><strong>${n}</strong><span class="${C[m].bd?"up":""}">${R(C[m].v)}</span></div><div class="dg">${g}</div></button>`}).join("");
-const T=C.reduce((a,c)=>a+c.v,0),bd=C.reduce((a,c)=>a+c.bd,0);
+for(let d=1;d<=dim(m);d++){const x=new Date(Y,m,d),c=[];if(!wk(x))c.push("we");if(isP(x,A))c.push("pk");else if(isB(x,A))c.push("bo");else if(isR(x,A))c.push("rt");if(regs.has(key(x)))c.push("rg");if(meets.has(key(x)))c.push("mt");g+=`<u class="${c.join(" ")}">${d}</u>`}
+return`<button class="mo" data-m="${m}" aria-pressed="${m===sel}"><div class="mh"><strong>${n}</strong><span class="${C[m].bd>C[m].rd?"up":C[m].rd>C[m].bd?"dn":""}">${R(C[m].v)}</span></div><div class="dg">${g}</div></button>`}).join("");
+const T=C.reduce((a,c)=>a+c.v,0),bd=C.reduce((a,c)=>a+c.bd,0),rd=C.reduce((a,c)=>a+c.rd,0);
 document.getElementById("tot").textContent=R(T);document.getElementById("tBase").textContent=R(S.base*12);
-document.getElementById("tBoost").textContent=R(T-S.base*12);document.getElementById("tDays").textContent=bd;
+document.getElementById("tBoost").textContent=R(T-S.base*12);document.getElementById("tDays").textContent=bd;document.getElementById("tRet").textContent=rd;
 document.getElementById("sO").textContent=S.split+"%";document.getElementById("sW").textContent=(100-S.split)+"%";
-document.getElementById("tb").innerHTML=C.map((c,m)=>`<tr><td>${MES[m]}</td><td class="${c.bd?"hi":""}">${c.bd||"–"}</td><td>${R(c.v)}</td><td>${R(c.o)}</td><td>${R(c.w)}</td></tr>`).join("")+
-`<tr class="tot"><td>Total 2027</td><td>${bd}</td><td>${R(T)}</td><td>${R(T*S.split/100)}</td><td>${R(T*(100-S.split)/100)}</td></tr>`;
+document.getElementById("tb").innerHTML=C.map((c,m)=>`<tr><td>${MES[m]}</td><td class="${c.bd?"hi":""}">${c.bd||"–"}</td><td>${c.rd||"–"}</td><td>${R(c.v)}</td><td>${R(c.o)}</td><td>${R(c.w)}</td></tr>`).join("")+
+`<tr class="tot"><td>Total 2027</td><td>${bd}</td><td>${rd}</td><td>${R(T)}</td><td>${R(T*S.split/100)}</td><td>${R(T*(100-S.split)/100)}</td></tr>`;
 document.getElementById("agT").textContent="Agenda de "+MES[sel].toLowerCase()+" de 2027";
 document.getElementById("tabs").innerHTML=MES.map((n,m)=>`<button data-m="${m}" aria-pressed="${m===sel}">${n.slice(0,3)}</button>`).join("");
 document.getElementById("ev").innerHTML=evHTML(sel);
 document.getElementById("agAno").innerHTML=MES.map((n,m)=>`<h3 class="mes">${n}</h3><ul class="ev">${evHTML(m)}</ul>`).join("");
-document.getElementById("per").innerHTML=S.per.map((p,i)=>`<div class="pr${p.on?"":" off"}"><input type="checkbox" id="on${i}" data-i="${i}" ${p.on?"checked":""} aria-label="Usar ${esc(p.n)}"><div class="nm"><label for="on${i}" style="margin:0;font-size:16px">${esc(p.n)}</label></div><div class="a"><label for="a${i}" style="font-size:13px;margin-bottom:2px">Início</label><input type="date" id="a${i}" data-i="${i}" data-f="a" value="${esc(p.a)}" min="2027-01-16" max="2027-12-31"></div><div class="b"><label for="b${i}" style="font-size:13px;margin-bottom:2px">Fim</label><input type="date" id="b${i}" data-i="${i}" data-f="b" value="${esc(p.b)}" min="2027-01-16" max="2027-12-31"></div><div class="from">Reforço a partir de <b>${p.a?fd(add(P(p.a),-15)):"–"}</b></div></div>`).join("");
-const on=S.per.filter(p=>p.on).map(p=>p.n);
+document.getElementById("per").innerHTML=S.per.map((p,i)=>`<div class="pr${p.on?"":" off"}"><input type="checkbox" id="on${i}" data-i="${i}" ${p.on?"checked":""} aria-label="Usar ${esc(p.n)}"><div class="nm"><label for="on${i}" style="margin:0;font-size:16px">${esc(p.n)}</label></div><div class="a"><label for="a${i}" style="font-size:13px;margin-bottom:2px">Início</label><input type="date" id="a${i}" data-i="${i}" data-f="a" value="${esc(p.a)}" min="2027-01-01" max="2027-12-31"></div><div class="b"><label for="b${i}" style="font-size:13px;margin-bottom:2px">Fim</label><input type="date" id="b${i}" data-i="${i}" data-f="b" value="${esc(p.b)}" min="2027-01-01" max="2027-12-31"></div><div class="tp"><label for="t${i}" style="font-size:13px;margin-bottom:2px">Tipo</label><select id="t${i}" data-i="${i}" data-f="t"><option value="up"${dn(p)?"":" selected"}>Reforço +20%</option><option value="down"${dn(p)?" selected":""}>Retração −20%</option></select></div><div class="from">${dn(p)?"Retração de <b>"+(p.a?fd(P(p.a)):"–")+"</b> a <b>"+(p.b?fd(P(p.b)):"–")+"</b>":"Reforço a partir de <b>"+(p.a?fd(add(P(p.a),-15)):"–")+"</b>"}</div></div>`).join("");
+const on=S.per.filter(p=>p.on).map(p=>p.n+(dn(p)?" (retração)":""));
 document.getElementById("chk").innerHTML=[
-["Valor-base mensal",R(S.base),`Mesmo valor nos 12 meses. Com os reforços, o ano fecha em ${R(T)}.`],
+["Valor-base mensal",R(S.base),`Mesmo valor nos 12 meses. Com reforços e retrações, o ano fecha em ${R(T)}.`],
 ["Períodos sazonais",on.length+" períodos",on.join(", ")||"Nenhum marcado"],
 ["Divisão entre canais",`${S.split}% / ${100-S.split}%`,"Alcance orgânico / link do WhatsApp. Mudanças só com registro."],
 ["Lançamento no sistema","Até o 5º dia útil","Campos: captação do tráfego, venda vinculada e faturamento, lançados pelos consultores."]
@@ -351,9 +360,9 @@ const cli=document.getElementById("cli"),obs=document.getElementById("obs"),msg=
 try{const f=JSON.parse(localStorage.getItem("mkt2027form")||"{}");cli.value=f.c||"";obs.value=f.o||""}catch(e){}
 [cli,obs].forEach(el=>el.addEventListener("input",()=>{try{localStorage.setItem("mkt2027form",JSON.stringify({c:cli.value,o:obs.value}))}catch(e){};document.getElementById("sum").textContent=resumo()}));
 const say=(t,ok)=>{msg.textContent=t;msg.style.color=ok===false?"var(--mag)":"var(--ink)"};
-const pacote=()=>{const C=calc();return{nome:cli.value.trim(),obs:obs.value.trim(),base:S.base,split:S.split,per:S.per.map(p=>({n:p.n,a:p.a,b:p.b,on:!!p.on})),total:Math.round(C.reduce((a,c)=>a+c.v,0)),meses:C.map((c,m)=>({mes:MES[m],dias:c.bd,inv:Math.round(c.v),org:Math.round(c.o),wpp:Math.round(c.w)}))}};
-function resumo(){const p=pacote(),on=p.per.filter(x=>x.on);return[`Planejamento de investimento 2027${p.nome?" — "+p.nome:""}`,"",`Valor-base mensal: ${R(p.base)}`,`Divisão: ${p.split}% orgânico / ${100-p.split}% WhatsApp`,`Períodos sazonais (+20% a partir de 15 dias antes): ${on.length?on.map(x=>`${x.n} (${fd(P(x.a))} a ${fd(P(x.b))})`).join("; "):"nenhum"}`,"",...p.meses.map(x=>`${x.mes}: ${R(x.inv)}${x.dias?` (${x.dias} dias de reforço)`:""}`),"",`Total 2027: ${R(p.total)}`,...(p.obs?["","Observações: "+p.obs]:[])].join("\n")}
-const csv=()=>{const p=pacote(),q=v=>`"${String(v).replace(/"/g,'""')}"`,L=[["Planejamento de investimento 2027",p.nome],["Valor-base mensal",p.base],["Orgânico (%)",p.split],["WhatsApp (%)",100-p.split],[],["Período sazonal","Usar","Início","Fim"],...p.per.map(x=>[x.n,x.on?"sim":"não",x.a,x.b]),[],["Mês","Dias de reforço","Investimento","Orgânico","WhatsApp"],...p.meses.map(x=>[x.mes,x.dias,x.inv,x.org,x.wpp]),["Total 2027","",p.total,Math.round(p.total*p.split/100),Math.round(p.total*(100-p.split)/100)],[],["Observações",p.obs]];return"﻿"+L.map(r=>r.map(q).join(";")).join("\r\n")};
+const pacote=()=>{const C=calc();return{nome:cli.value.trim(),obs:obs.value.trim(),base:S.base,split:S.split,per:S.per.map(p=>({n:p.n,a:p.a,b:p.b,on:!!p.on,t:dn(p)?"down":"up"})),total:Math.round(C.reduce((a,c)=>a+c.v,0)),meses:C.map((c,m)=>({mes:MES[m],dias:c.bd,ret:c.rd,inv:Math.round(c.v),org:Math.round(c.o),wpp:Math.round(c.w)}))}};
+function resumo(){const p=pacote(),on=p.per.filter(x=>x.on);return[`Planejamento de investimento 2027${p.nome?" — "+p.nome:""}`,"",`Valor-base mensal: ${R(p.base)}`,`Divisão: ${p.split}% orgânico / ${100-p.split}% WhatsApp`,`Reforços (+20% a partir de 15 dias antes): ${on.filter(x=>x.t!=="down").map(x=>`${x.n} (${fd(P(x.a))} a ${fd(P(x.b))})`).join("; ")||"nenhum"}`,`Retrações (−20% no período): ${on.filter(x=>x.t==="down").map(x=>`${x.n} (${fd(P(x.a))} a ${fd(P(x.b))})`).join("; ")||"nenhuma"}`,"",...p.meses.map(x=>`${x.mes}: ${R(x.inv)}${x.dias?` (${x.dias} dias de reforço)`:""}${x.ret?` (${x.ret} dias de retração)`:""}`),"",`Total 2027: ${R(p.total)}`,...(p.obs?["","Observações: "+p.obs]:[])].join("\n")}
+const csv=()=>{const p=pacote(),q=v=>`"${String(v).replace(/"/g,'""')}"`,L=[["Planejamento de investimento 2027",p.nome],["Valor-base mensal",p.base],["Orgânico (%)",p.split],["WhatsApp (%)",100-p.split],[],["Período sazonal","Usar","Tipo","Início","Fim"],...p.per.map(x=>[x.n,x.on?"sim":"não",x.t==="down"?"retração -20%":"reforço +20%",x.a,x.b]),[],["Mês","Dias de reforço","Dias de retração","Investimento","Orgânico","WhatsApp"],...p.meses.map(x=>[x.mes,x.dias,x.ret,x.inv,x.org,x.wpp]),["Total 2027","","",p.total,Math.round(p.total*p.split/100),Math.round(p.total*(100-p.split)/100)],[],["Observações",p.obs]];return"﻿"+L.map(r=>r.map(q).join(";")).join("\r\n")};
 const slug=()=>(cli.value.trim()||"planejamento").normalize("NFD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"planejamento";
 
 const acoes={
