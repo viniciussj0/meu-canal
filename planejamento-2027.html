@@ -363,7 +363,17 @@ const say=(t,ok)=>{msg.textContent=t;msg.style.color=ok===false?"var(--mag)":"va
 const pacote=()=>{const C=calc();return{nome:cli.value.trim(),obs:obs.value.trim(),base:S.base,split:S.split,per:S.per.map(p=>({n:p.n,a:p.a,b:p.b,on:!!p.on,t:dn(p)?"down":"up"})),total:Math.round(C.reduce((a,c)=>a+c.v,0)),meses:C.map((c,m)=>({mes:MES[m],dias:c.bd,ret:c.rd,inv:Math.round(c.v),org:Math.round(c.o),wpp:Math.round(c.w)}))}};
 function resumo(){const p=pacote(),on=p.per.filter(x=>x.on);return[`Planejamento de investimento 2027${p.nome?" — "+p.nome:""}`,"",`Valor-base mensal: ${R(p.base)}`,`Divisão: ${p.split}% orgânico / ${100-p.split}% WhatsApp`,`Reforços (+20% a partir de 15 dias antes): ${on.filter(x=>x.t!=="down").map(x=>`${x.n} (${fd(P(x.a))} a ${fd(P(x.b))})`).join("; ")||"nenhum"}`,`Retrações (−20% no período): ${on.filter(x=>x.t==="down").map(x=>`${x.n} (${fd(P(x.a))} a ${fd(P(x.b))})`).join("; ")||"nenhuma"}`,"",...p.meses.map(x=>`${x.mes}: ${R(x.inv)}${x.dias?` (${x.dias} dias de reforço)`:""}${x.ret?` (${x.ret} dias de retração)`:""}`),"",`Total 2027: ${R(p.total)}`,...(p.obs?["","Observações: "+p.obs]:[])].join("\n")}
 const csv=()=>{const p=pacote(),q=v=>`"${String(v).replace(/"/g,'""')}"`,L=[["Planejamento de investimento 2027",p.nome],["Valor-base mensal",p.base],["Orgânico (%)",p.split],["WhatsApp (%)",100-p.split],[],["Período sazonal","Usar","Tipo","Início","Fim"],...p.per.map(x=>[x.n,x.on?"sim":"não",x.t==="down"?"retração -20%":"reforço +20%",x.a,x.b]),[],["Mês","Dias de reforço","Dias de retração","Investimento","Orgânico","WhatsApp"],...p.meses.map(x=>[x.mes,x.dias,x.ret,x.inv,x.org,x.wpp]),["Total 2027","","",p.total,Math.round(p.total*p.split/100),Math.round(p.total*(100-p.split)/100)],[],["Observações",p.obs]];return"﻿"+L.map(r=>r.map(q).join(";")).join("\r\n")};
-const slug=()=>(cli.value.trim()||"planejamento").normalize("NFD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"planejamento";
+const slug=()=>(cli.value.trim()||"planejamento").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"planejamento";
+
+let _xlsx=null;
+const carregaXLSX=()=>_xlsx||(_xlsx=new Promise((ok,erro)=>{
+  if(window.XLSX)return ok(window.XLSX);
+  const s=document.createElement("script");
+  s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+  s.onload=()=>window.XLSX?ok(window.XLSX):erro(new Error("xlsx"));
+  s.onerror=()=>{_xlsx=null;erro(new Error("xlsx"))};
+  document.head.appendChild(s);
+}));
 
 const acoes={
   pdf(){ // abre a janela de impressão: escolher "Salvar como PDF"
@@ -371,11 +381,44 @@ const acoes={
     window.print();setTimeout(()=>document.title=t,500);
     say("Na janela que abriu, escolha “Salvar como PDF” como destino.");
   },
-  csv(){
-    const blob=new Blob([csv()],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download=`planejamento-2027-${slug()}.csv`;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    say("Planilha baixada. Ela abre no Excel ou no Google Planilhas.");
+  async csv(){ // gera planilha Excel (.xlsx) — abre no Excel 2007 ou mais novo, Mac, Google Planilhas, LibreOffice
+    say("Gerando a planilha…");
+    try{
+      const X=await carregaXLSX();
+      const p=pacote(),wb=X.utils.book_new(),moeda='"R$" #,##0';
+      const fmt=(ws,cols,r0,r1)=>{for(let r=r0;r<=r1;r++)cols.forEach(c=>{const ref=X.utils.encode_cell({r,c});if(ws[ref]&&ws[ref].t==="n")ws[ref].z=moeda})};
+      // Aba 1: investimento mês a mês
+      const linhas=[["Planejamento de investimento 2027"+(p.nome?" — "+p.nome:"")],[],
+        ["Valor-base mensal",p.base],["Orgânico (%)",p.split],["WhatsApp (%)",100-p.split],[],
+        ["Mês","Dias de reforço","Dias de retração","Investimento","Orgânico","WhatsApp"],
+        ...p.meses.map(x=>[x.mes,x.dias,x.ret,x.inv,x.org,x.wpp]),
+        ["Total 2027",p.meses.reduce((a,x)=>a+x.dias,0),p.meses.reduce((a,x)=>a+x.ret,0),p.total,Math.round(p.total*p.split/100),Math.round(p.total*(100-p.split)/100)]];
+      if(p.obs)linhas.push([],["Observações",p.obs]);
+      const ws=X.utils.aoa_to_sheet(linhas);
+      fmt(ws,[1],2,2);fmt(ws,[3,4,5],7,19);
+      ws["!cols"]=[{wch:22},{wch:16},{wch:17},{wch:15},{wch:14},{wch:14}];
+      ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:5}}];
+      X.utils.book_append_sheet(wb,ws,"Investimento");
+      // Aba 2: períodos sazonais
+      const ws2=X.utils.aoa_to_sheet([["Período","Usar","Tipo","Início","Fim"],...p.per.map(x=>[x.n,x.on?"sim":"não",x.t==="down"?"Retração −20%":"Reforço +20%",P(x.a),P(x.b)])],{cellDates:true});
+      for(let r=1;r<=p.per.length;r++)[3,4].forEach(c=>{const ref=X.utils.encode_cell({r,c});if(ws2[ref])ws2[ref].z="dd/mm/yyyy"});
+      ws2["!cols"]=[{wch:24},{wch:7},{wch:15},{wch:12},{wch:12}];
+      X.utils.book_append_sheet(wb,ws2,"Períodos sazonais");
+      // Aba 3: agenda do ano
+      const ag=[["Data","Mês","O que fazer","Detalhe"]];
+      MES.forEach((n,m)=>events(m).forEach(e=>ag.push([e.d,n,e.t,e.s])));
+      const ws3=X.utils.aoa_to_sheet(ag,{cellDates:true});
+      for(let r=1;r<ag.length;r++){const ref=X.utils.encode_cell({r,c:0});if(ws3[ref])ws3[ref].z="dd/mm/yyyy"}
+      ws3["!cols"]=[{wch:12},{wch:11},{wch:42},{wch:70}];
+      X.utils.book_append_sheet(wb,ws3,"Agenda 2027");
+      X.writeFile(wb,`planejamento-2027-${slug()}.xlsx`,{compression:true});
+      say("Planilha baixada (.xlsx). Abre em qualquer Excel, no Google Planilhas e no LibreOffice.");
+    }catch(e){ // sem internet para carregar o gerador: baixa CSV como reserva
+      const blob=new Blob([csv()],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download=`planejamento-2027-${slug()}.csv`;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      say("Não consegui gerar o .xlsx agora; baixei em CSV, que também abre no Excel.",false);
+    }
   },
   wpp(){
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(resumo())}`,"_blank","noopener");
